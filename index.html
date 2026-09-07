@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Depósito Lotado</title>
+  <meta name="description" content="Sokoban clássico: empurre as caixas até os alvos. Setas ou toque na tela. Jogo e interface 100% em Lua, rodando no navegador via fengari.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topo">
+      <h1>Depósito Lotado</h1>
+      <p id="nome-nivel" class="nome-nivel"></p>
+      <p id="hud" class="hud">Movimentos: 0</p>
+    </header>
+
+    <main class="area-jogo">
+      <div id="tabuleiro" class="tabuleiro"></div>
+    </main>
+
+    <div class="controles">
+      <button id="btn-cima" class="botao botao-seta">↑</button>
+      <div class="linha-controles">
+        <button id="btn-esquerda" class="botao botao-seta">←</button>
+        <button id="btn-desfazer" class="botao botao-secundario">↺ Desfazer</button>
+        <button id="btn-direita" class="botao botao-seta">→</button>
+      </div>
+      <button id="btn-baixo" class="botao botao-seta">↓</button>
+    </div>
+
+    <p class="instrucoes">Setas do teclado ou os botões acima. <kbd>Z</kbd> desfaz, <kbd>R</kbd> reinicia o nível.</p>
+
+    <div id="tela-fim" class="tela-fim" hidden>
+      <div class="tela-fim-cartao">
+        <h2>Nível concluído! 📦</h2>
+        <p id="fim-resumo"></p>
+        <button id="btn-proximo" class="botao botao-reiniciar">Próximo nível</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/fengari-web.js"></script>
+  <script type="application/lua" src="logica/sokoban.lua"></script>
+  <script type="application/lua" src="web/ui.lua"></script>
+</body>
+</html>
